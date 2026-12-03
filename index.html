@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D Apparel Studio</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="css/styles.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head><body>
+<header class="top">
+  <div class="brand"><img src="assets/favicon.svg" alt="" width="28" height="28"><b>3D Apparel Studio</b></div>
+  <select id="garment" title="Choose a garment"></select>
+  <div class="grow"></div>
+  <button id="dl2d" class="btn" title="Download clean, print-ready 2D template">⬇ 2D Template</button>
+  <button id="dl3d" class="btn primary" title="Download high-res 3D snapshot">⬇ 3D Render</button>
+</header>
+<main class="studio">
+  <section class="card stage"><div id="stage3d"></div><span class="tag">3D Preview</span>
+    <div class="float"><button id="zin" title="Zoom in">＋</button><button id="zout" title="Zoom out">－</button><button id="zreset" title="Reset view">⟲</button></div></section>
+  <section class="card stage flat"><canvas id="pattern"></canvas><span class="tag">2D Pattern · drag · scale ◼ · rotate ●</span></section>
+  <aside class="card inspector">
+    <h3>Fabric</h3><div id="swatches" class="sw"></div>
+    <label class="row">Custom colour <input type="color" id="color" title="Pick any colour"></label>
+    <div class="seg" id="finish"><button data-f="cotton" title="Smooth weave">Cotton</button><button data-f="fleece" title="Soft brushed">Fleece</button><button data-f="denim" title="Twill">Denim</button></div>
+    <h3>Graphics</h3>
+    <button class="btn" id="upload" title="Add an image layer">🖼 Upload image</button><input type="file" id="file" accept="image/*" hidden>
+    <div class="row"><input id="txt" placeholder="Your text…"><button class="btn" id="addTxt" title="Add text layer">T Add</button></div>
+    <h3>Selected layer</h3>
+    <label>Scale<input type="range" id="scale" min=".1" max="4" step=".01"></label>
+    <label>Rotate<input type="range" id="rot" min="-180" max="180"></label>
+    <button class="btn" id="del" title="Delete selected layer">🗑 Delete layer</button>
+    <h3>Brush</h3>
+    <div class="row"><button class="btn" id="brush" title="Toggle freehand drawing">✏️ Brush: off</button><input type="color" id="bcolor" value="#4F46E5" title="Brush / text colour"></div>
+    <label>Size<input type="range" id="bsize" min="2" max="40" value="8"></label>
+    <h3>Studio</h3>
+    <label class="row"><input type="checkbox" id="spin" checked> Auto-rotate 190°</label>
+    <div class="row"><button class="btn" id="undo">↶ Undo</button><button class="btn" id="clear" title="Remove all artwork">Clear art</button><button class="btn" id="reset" title="Erase everything">Reset all</button></div>
+  </aside>
+</main>
+<script type="module" src="js/app.js"></script>
+</body></html>
